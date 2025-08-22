@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Temperatura e Umidade</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #737c84; /* Fundo azul claro */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        .medicao {
+            font-size: 2.5em;
+            margin: 20px 0;
+            padding: 20px 40px;
+            border-radius: 15px;
+            background: linear-gradient(to right, #6dd5fa, #2980b9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .medicao:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Monitoramento de Ambiente</h1>
+
+    <div class="medicao">Temperatura: <span id="temperatura">--</span> °C</div>
+    <div class="medicao">Umidade: <span id="umidade">--</span> %</div>
+
+    <script>
+        function atualizarDados() {
+            fetch('http://localhost:1880/dados')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('temperatura').textContent = data.temperatura;
+                    document.getElementById('umidade').textContent = data.umidade;
+                })
+                .catch(e => console.log("Falha ao buscar dados:", e));
+        }
+
+        // Atualiza ao carregar
+        atualizarDados();
+        // Atualiza a cada 5 segundos
+        setInterval(atualizarDados, 5000);
+    </script>
+</body>
+</html>
